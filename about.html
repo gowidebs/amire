@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Story — AMIRE</title>
+  <link rel="stylesheet" href="css/global.css"/>
+  <link rel="stylesheet" href="css/about.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header"><span class="cart-title">Your Cart</span><button class="cart-close" id="cartClose">✕</button></div>
+    <div class="cart-items" id="cartItems"><div class="cart-empty" id="cartEmpty"><span>✦</span><p>Your cart is empty</p></div></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-subtotal"><span>Subtotal</span><span id="cartTotal">AED 0</span></div>
+      <p class="cart-note">Shipping calculated at checkout</p>
+      <button class="btn-gold w-full" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+  <div class="modal-overlay" id="checkoutOverlay">
+    <div class="checkout-modal">
+      <button class="modal-close" id="checkoutClose">✕</button>
+      <div id="step1" class="checkout-step active"><span class="label">Step 1 of 3</span><h2>Shipping <em>Details</em></h2>
+        <form id="shippingForm"><div class="form-row"><input type="text" placeholder="First Name" required/><input type="text" placeholder="Last Name" required/></div><input type="email" placeholder="Email" required/><input type="tel" placeholder="Phone" required/><input type="text" placeholder="Address" required/><div class="form-row"><input type="text" placeholder="City" required/><input type="text" placeholder="Country" required/></div><button type="submit" class="btn-gold w-full">Continue to Payment</button></form>
+      </div>
+      <div id="step2" class="checkout-step"><span class="label">Step 2 of 3</span><h2>Payment <em>Details</em></h2>
+        <form id="paymentForm"><input type="text" placeholder="Cardholder Name" required/><input type="text" placeholder="Card Number" maxlength="19" id="cardNum" required/><div class="form-row"><input type="text" placeholder="MM / YY" maxlength="7" required/><input type="text" placeholder="CVV" maxlength="3" required/></div><div class="order-summary" id="orderSummary"></div><button type="submit" class="btn-gold w-full">Place Order</button></form>
+      </div>
+      <div id="step3" class="checkout-step"><div class="order-success"><div class="success-icon">✦</div><h2>Order <em>Confirmed</em></h2><p>Your AMIRE fragrances will be dispatched within 2–3 business days.</p><p class="order-num" id="orderNum"></p><button class="btn-gold" id="continueShopping">Continue Shopping</button></div></div>
+    </div>
+  </div>
+
+  <nav id="mainNav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">AMIRE</a>
+      <ul><li><a href="shop.html">Shop</a></li><li><a href="about.html" class="active">Our Story</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <div class="nav-actions"><button class="cart-btn" id="cartToggle"><span>🛍</span><span class="cart-count" id="cartCount" style="display:none">0</span></button></div>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <span class="label">Heritage & Craft</span>
+    <h1>Our Story</h1>
+    <p>Born from the heart of Arabia. Crafted for the world.</p>
+  </div>
+
+  <section class="about-intro">
+    <div class="about-intro-inner">
+      <div class="about-intro-text reveal">
+        <span class="label">The Beginning</span>
+        <h2>A Vision Born in <em>the Desert</em></h2>
+        <p>AMIRE was founded on a single, uncompromising belief: that Arabian perfumery is the greatest olfactory art form in the world, and that it deserves to be shared with those who truly appreciate the extraordinary.</p>
+        <p>Our founder grew up surrounded by the rituals of Arabian fragrance — the morning application of oud oil, the evening burning of bakhoor, the gifting of precious attars at celebrations. These were not mere habits; they were a language, a culture, a way of expressing love, respect, and identity.</p>
+        <p>AMIRE was created to preserve and elevate this language — to take the ancient art of Arabian perfumery and present it to the world in its most refined, most luxurious form.</p>
+      </div>
+      <div class="about-intro-img reveal" style="background-image:url('https://images.unsplash.com/photo-1541643600914-78b084683702?w=800&q=80')"></div>
+    </div>
+  </section>
+
+  <div class="about-divider"><span>✦</span><span>✦</span><span>✦</span></div>
+
+  <section class="about-values">
+    <div class="section-header reveal"><span class="label">Our Principles</span><h2>The AMIRE <em>Standard</em></h2></div>
+    <div class="values-grid">
+      <div class="value-item reveal">
+        <div class="value-num">١</div>
+        <h3>Uncompromising Quality</h3>
+        <p>We use only the finest raw materials in the world. No synthetic shortcuts. No compromises. Every ingredient is selected by our master perfumers and sourced directly from the finest estates and regions.</p>
+      </div>
+      <div class="value-item reveal">
+        <div class="value-num">٢</div>
+        <h3>Authentic Heritage</h3>
+        <p>Every AMIRE fragrance is rooted in the authentic traditions of Arabian perfumery. We work with third-generation perfumers who have inherited their craft through decades of dedicated practice.</p>
+      </div>
+      <div class="value-item reveal">
+        <div class="value-num">٣</div>
+        <h3>Artisanal Craft</h3>
+        <p>From the hand-blown crystal flacons to the gold-embossed packaging, every element of the AMIRE experience is crafted by hand by master artisans who share our obsession with perfection.</p>
+      </div>
+      <div class="value-item reveal">
+        <div class="value-num">٤</div>
+        <h3>Ethical Sourcing</h3>
+        <p>We are committed to sourcing our ingredients responsibly — supporting sustainable farming practices, fair trade partnerships, and the preservation of the ecosystems that produce our precious raw materials.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-process">
+    <div class="process-inner">
+      <div class="process-text reveal">
+        <span class="label">The Process</span>
+        <h2>From Source to <em>Skin</em></h2>
+        <p>The creation of an AMIRE fragrance begins years before the first bottle is filled. Our master perfumers travel to the source — to the oud forests of Cambodia, the rose fields of Taif, the frankincense groves of Dhofar — to select ingredients at their peak.</p>
+        <p>Each fragrance undergoes hundreds of iterations before it is deemed worthy of the AMIRE name. The process takes a minimum of two years from concept to completion.</p>
+        <p>The final blend is macerated for a minimum of six weeks before filtration and bottling — a patience that is reflected in the extraordinary depth and complexity of every AMIRE fragrance.</p>
+        <a href="shop.html" class="btn-gold" style="margin-top:2rem;display:inline-block">Shop the Collection</a>
+      </div>
+      <div class="process-steps reveal">
+        <div class="process-step"><div class="step-num">01</div><div><h4>Sourcing</h4><p>Rare ingredients selected at source across the Arab world and beyond.</p></div></div>
+        <div class="process-step"><div class="step-num">02</div><div><h4>Creation</h4><p>Hundreds of iterations crafted by our master perfumers over 2+ years.</p></div></div>
+        <div class="process-step"><div class="step-num">03</div><div><h4>Maceration</h4><p>6+ weeks of maceration for extraordinary depth and complexity.</p></div></div>
+        <div class="process-step"><div class="step-num">04</div><div><h4>Bottling</h4><p>Hand-filled into our signature hand-blown crystal flacons.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-numbers">
+    <div class="numbers-inner">
+      <div class="number-item reveal"><span class="number">4</span><p>Extraordinary Fragrances</p></div>
+      <div class="number-item reveal"><span class="number">20+</span><p>Years of Oud Maturation</p></div>
+      <div class="number-item reveal"><span class="number">3rd</span><p>Generation Perfumers</p></div>
+      <div class="number-item reveal"><span class="number">6</span><p>Weeks Minimum Maceration</p></div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="section-header"><span class="label">Why AMIRE</span><h2>Crafted for the <em>Extraordinary</em></h2></div>
+    <div class="why-grid">
+      <div class="why-item reveal"><div class="why-icon">◈</div><h4>Rare Ingredients</h4><p>Only the top 1% of oud, rose, and musk sourced from across the Arab world.</p></div>
+      <div class="why-item reveal"><div class="why-icon">◈</div><h4>Handcrafted Bottles</h4><p>Each flacon is hand-blown crystal adorned with 24K gold calligraphy.</p></div>
+      <div class="why-item reveal"><div class="why-icon">◈</div><h4>Master Perfumers</h4><p>Blended by third-generation Arabian perfumers.</p></div>
+      <div class="why-item reveal"><div class="why-icon">◈</div><h4>Free Luxury Packaging</h4><p>Every order arrives in our signature gold-embossed gift box.</p></div>
+    </div>
+  </section>
+
+  <section class="newsletter">
+    <div class="newsletter-inner">
+      <span class="label">Join the Inner Circle</span>
+      <h2>Exclusive Access & <em>Early Releases</em></h2>
+      <p>Be the first to discover new collections, private sales, and the stories behind each fragrance.</p>
+      <form class="newsletter-form" id="newsletterForm"><input type="email" placeholder="Your email address" required/><button type="submit" class="btn-gold">Subscribe</button></form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand"><div class="footer-logo">AMIRE</div><p>The Art of Arabian Perfumery.<br/>Crafted for those who demand the extraordinary.</p></div>
+        <div class="footer-col"><h5>Shop</h5><a href="shop.html">All Fragrances</a><a href="product-1.html">Oud Al Malak</a><a href="product-2.html">Layla Al Oud</a><a href="product-3.html">Bakhoor Sultani</a><a href="product-4.html">Zahrat Al Sharq</a></div>
+        <div class="footer-col"><h5>Company</h5><a href="about.html">Our Story</a><a href="contact.html">Contact</a></div>
+        <div class="footer-col"><h5>Help</h5><a href="#">Shipping</a><a href="#">Returns</a><a href="#">FAQ</a></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 AMIRE. All rights reserved. Prices in AED.</p><div class="footer-pay"><span>VISA</span><span>MC</span><span>AMEX</span><span>PayPal</span></div></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/cart.js"></script>
+  <script src="js/common.js"></script>
+</body>
+</html>
+

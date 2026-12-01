@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shop — AMIRE</title>
+  <link rel="stylesheet" href="css/global.css"/>
+  <link rel="stylesheet" href="css/shop.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header"><span class="cart-title">Your Cart</span><button class="cart-close" id="cartClose">✕</button></div>
+    <div class="cart-items" id="cartItems"><div class="cart-empty" id="cartEmpty"><span>✦</span><p>Your cart is empty</p></div></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-subtotal"><span>Subtotal</span><span id="cartTotal">AED 0</span></div>
+      <p class="cart-note">Shipping calculated at checkout</p>
+      <button class="btn-gold w-full" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" id="checkoutOverlay">
+    <div class="checkout-modal">
+      <button class="modal-close" id="checkoutClose">✕</button>
+      <div id="step1" class="checkout-step active">
+        <span class="label">Step 1 of 3</span><h2>Shipping <em>Details</em></h2>
+        <form id="shippingForm">
+          <div class="form-row"><input type="text" placeholder="First Name" required/><input type="text" placeholder="Last Name" required/></div>
+          <input type="email" placeholder="Email Address" required/><input type="tel" placeholder="Phone Number" required/>
+          <input type="text" placeholder="Street Address" required/>
+          <div class="form-row"><input type="text" placeholder="City" required/><input type="text" placeholder="Country" required/></div>
+          <button type="submit" class="btn-gold w-full">Continue to Payment</button>
+        </form>
+      </div>
+      <div id="step2" class="checkout-step">
+        <span class="label">Step 2 of 3</span><h2>Payment <em>Details</em></h2>
+        <form id="paymentForm">
+          <input type="text" placeholder="Cardholder Name" required/>
+          <input type="text" placeholder="Card Number" maxlength="19" id="cardNum" required/>
+          <div class="form-row"><input type="text" placeholder="MM / YY" maxlength="7" required/><input type="text" placeholder="CVV" maxlength="3" required/></div>
+          <div class="order-summary" id="orderSummary"></div>
+          <button type="submit" class="btn-gold w-full">Place Order</button>
+        </form>
+      </div>
+      <div id="step3" class="checkout-step">
+        <div class="order-success"><div class="success-icon">✦</div><h2>Order <em>Confirmed</em></h2>
+          <p>Your AMIRE fragrances will be dispatched within 2–3 business days.</p>
+          <p class="order-num" id="orderNum"></p>
+          <button class="btn-gold" id="continueShopping">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="mainNav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">AMIRE</a>
+      <ul><li><a href="shop.html" class="active">Shop</a></li>
+        <li><a href="about.html">Our Story</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="cart-btn" id="cartToggle"><span>🛍</span><span class="cart-count" id="cartCount" style="display:none">0</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <span class="label">Our Collection</span>
+    <h1>The Shop</h1>
+    <p>Four extraordinary fragrances. One uncompromising standard.</p>
+  </div>
+
+  <div class="breadcrumb">
+    <a href="index.html">Home</a><span>✦</span><a href="shop.html">Shop</a>
+  </div>
+
+  <section class="shop-section">
+    <div class="shop-controls">
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="oud">Oud</button>
+        <button class="filter-btn" data-filter="floral">Floral</button>
+        <button class="filter-btn" data-filter="incense">Incense</button>
+      </div>
+      <div class="sort-bar">
+        <select id="sortSelect">
+          <option value="default">Sort: Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="shop-grid" id="shopGrid">
+
+      <div class="shop-card" data-category="oud" data-price="695">
+        <a href="product-1.html" class="shop-card-img-link">
+          <div class="shop-card-img shop-img-1">
+            <div class="shop-badge">No. 01</div>
+            <div class="shop-overlay"><span>View Details</span></div>
+          </div>
+        </a>
+        <div class="shop-card-body">
+          <div class="shop-card-top">
+            <div><h3><a href="product-1.html">Oud Al Malak</a></h3><p class="shop-sub">King of Oud</p></div>
+            <button class="wishlist-btn" data-id="1">♡</button>
+          </div>
+          <p class="shop-desc">Deep, smoky Cambodian oud layered with saffron and dark amber. A scent fit for royalty.</p>
+          <div class="shop-notes"><span>Oud</span><span>Saffron</span><span>Amber</span></div>
+          <div class="shop-card-footer">
+            <span class="shop-price">From AED 695</span>
+            <button class="btn-gold btn-sm add-to-cart" data-id="1">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="shop-card featured-card" data-category="floral" data-price="805">
+        <a href="product-2.html" class="shop-card-img-link">
+          <div class="shop-card-img shop-img-2">
+            <div class="shop-badge">No. 02</div>
+            <div class="shop-tag">Bestseller</div>
+            <div class="shop-overlay"><span>View Details</span></div>
+          </div>
+        </a>
+        <div class="shop-card-body">
+          <div class="shop-card-top">
+            <div><h3><a href="product-2.html">Layla Al Oud</a></h3><p class="shop-sub">Night of Oud</p></div>
+            <button class="wishlist-btn" data-id="2">♡</button>
+          </div>
+          <p class="shop-desc">Taif rose entwined with white musk and a whisper of sandalwood. Mysterious, feminine, eternal.</p>
+          <div class="shop-notes"><span>Taif Rose</span><span>Musk</span><span>Sandalwood</span></div>
+          <div class="shop-card-footer">
+            <span class="shop-price">From AED 805</span>
+            <button class="btn-gold btn-sm add-to-cart" data-id="2">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="shop-card" data-category="incense" data-price="730">
+        <a href="product-3.html" class="shop-card-img-link">
+          <div class="shop-card-img shop-img-3">
+            <div class="shop-badge">No. 03</div>
+            <div class="shop-overlay"><span>View Details</span></div>
+          </div>
+        </a>
+        <div class="shop-card-body">
+          <div class="shop-card-top">
+            <div><h3><a href="product-3.html">Bakhoor Sultani</a></h3><p class="shop-sub">Sultan's Incense</p></div>
+            <button class="wishlist-btn" data-id="3">♡</button>
+          </div>
+          <p class="shop-desc">Omani frankincense, resins, and warm spices that linger like a royal memory.</p>
+          <div class="shop-notes"><span>Frankincense</span><span>Resin</span><span>Spice</span></div>
+          <div class="shop-card-footer">
+            <span class="shop-price">From AED 730</span>
+            <button class="btn-gold btn-sm add-to-cart" data-id="3">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="shop-card" data-category="floral" data-price="660">
+        <a href="product-4.html" class="shop-card-img-link">
+          <div class="shop-card-img shop-img-4">
+            <div class="shop-badge">No. 04</div>
+            <div class="shop-overlay"><span>View Details</span></div>
+          </div>
+        </a>
+        <div class="shop-card-body">
+          <div class="shop-card-top">
+            <div><h3><a href="product-4.html">Zahrat Al Sharq</a></h3><p class="shop-sub">Flower of the East</p></div>
+            <button class="wishlist-btn" data-id="4">♡</button>
+          </div>
+          <p class="shop-desc">Jasmine and neroli kissed by golden amber and a base of precious oud. Light as desert dawn.</p>
+          <div class="shop-notes"><span>Jasmine</span><span>Neroli</span><span>Oud</span></div>
+          <div class="shop-card-footer">
+            <span class="shop-price">From AED 660</span>
+            <button class="btn-gold btn-sm add-to-cart" data-id="4">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="section-header"><span class="label">Why AMIRE</span><h2>Crafted for the <em>Extraordinary</em></h2></div>
+    <div class="why-grid">
+      <div class="why-item reveal"><div class="why-icon">◈</div><h4>Rare Ingredients</h4><p>Only the top 1% of oud, rose, and musk sourced from across the Arab world.</p></div>
+      <div class="why-item reveal"><div class="why-icon">◈</div><h4>Handcrafted Bottles</h4><p>Each flacon is hand-blown crystal adorned with 24K gold calligraphy.</p></div>
+      <div class="why-item reveal"><div class="why-icon">◈</div><h4>Master Perfumers</h4><p>Blended by third-generation Arabian perfumers.</p></div>
+      <div class="why-item reveal"><div class="why-icon">◈</div><h4>Free Luxury Packaging</h4><p>Every order arrives in our signature gold-embossed gift box.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand"><div class="footer-logo">AMIRE</div><p>The Art of Arabian Perfumery.<br/>Crafted for those who demand the extraordinary.</p></div>
+        <div class="footer-col"><h5>Shop</h5><a href="shop.html">All Fragrances</a><a href="product-1.html">Oud Al Malak</a><a href="product-2.html">Layla Al Oud</a><a href="product-3.html">Bakhoor Sultani</a><a href="product-4.html">Zahrat Al Sharq</a></div>
+        <div class="footer-col"><h5>Company</h5><a href="about.html">Our Story</a><a href="contact.html">Contact</a></div>
+        <div class="footer-col"><h5>Help</h5><a href="#">Shipping Info</a><a href="#">Returns</a><a href="#">FAQ</a></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 AMIRE. All rights reserved. Prices in AED.</p><div class="footer-pay"><span>VISA</span><span>MC</span><span>AMEX</span><span>PayPal</span></div></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/cart.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bakhoor Sultani — AMIRE</title>
+  <link rel="stylesheet" href="css/global.css"/>
+  <link rel="stylesheet" href="css/product.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header"><span class="cart-title">Your Cart</span><button class="cart-close" id="cartClose">✕</button></div>
+    <div class="cart-items" id="cartItems"><div class="cart-empty" id="cartEmpty"><span>✦</span><p>Your cart is empty</p></div></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-subtotal"><span>Subtotal</span><span id="cartTotal">AED 0</span></div>
+      <p class="cart-note">Shipping calculated at checkout</p>
+      <button class="btn-gold w-full" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+  <div class="modal-overlay" id="checkoutOverlay">
+    <div class="checkout-modal">
+      <button class="modal-close" id="checkoutClose">✕</button>
+      <div id="step1" class="checkout-step active"><span class="label">Step 1 of 3</span><h2>Shipping <em>Details</em></h2>
+        <form id="shippingForm"><div class="form-row"><input type="text" placeholder="First Name" required/><input type="text" placeholder="Last Name" required/></div><input type="email" placeholder="Email" required/><input type="tel" placeholder="Phone" required/><input type="text" placeholder="Address" required/><div class="form-row"><input type="text" placeholder="City" required/><input type="text" placeholder="Country" required/></div><button type="submit" class="btn-gold w-full">Continue to Payment</button></form>
+      </div>
+      <div id="step2" class="checkout-step"><span class="label">Step 2 of 3</span><h2>Payment <em>Details</em></h2>
+        <form id="paymentForm"><input type="text" placeholder="Cardholder Name" required/><input type="text" placeholder="Card Number" maxlength="19" id="cardNum" required/><div class="form-row"><input type="text" placeholder="MM / YY" maxlength="7" required/><input type="text" placeholder="CVV" maxlength="3" required/></div><div class="order-summary" id="orderSummary"></div><button type="submit" class="btn-gold w-full">Place Order</button></form>
+      </div>
+      <div id="step3" class="checkout-step"><div class="order-success"><div class="success-icon">✦</div><h2>Order <em>Confirmed</em></h2><p>Your AMIRE fragrances will be dispatched within 2–3 business days.</p><p class="order-num" id="orderNum"></p><button class="btn-gold" id="continueShopping">Continue Shopping</button></div></div>
+    </div>
+  </div>
+
+  <nav id="mainNav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">AMIRE</a>
+      <ul><li><a href="shop.html">Shop</a></li><li><a href="about.html">Our Story</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <div class="nav-actions"><button class="cart-btn" id="cartToggle"><span>🛍</span><span class="cart-count" id="cartCount" style="display:none">0</span></button></div>
+    </div>
+  </nav>
+
+  <div class="breadcrumb">
+    <a href="index.html">Home</a><span>✦</span><a href="shop.html">Shop</a><span>✦</span><a href="#">Bakhoor Sultani</a>
+  </div>
+
+  <section class="product-section">
+    <div class="product-gallery">
+      <div class="product-main-img" id="mainImg" style="background-image:url('https://images.unsplash.com/photo-1547887538-047f814d0d9f?w=900&q=80')"></div>
+      <div class="product-thumbs">
+        <div class="product-thumb active" style="background-image:url('https://images.unsplash.com/photo-1547887538-047f814d0d9f?w=200&q=80')" data-img="https://images.unsplash.com/photo-1547887538-047f814d0d9f?w=900&q=80"></div>
+        <div class="product-thumb" style="background-image:url('https://images.unsplash.com/photo-1541643600914-78b084683702?w=200&q=80')" data-img="https://images.unsplash.com/photo-1541643600914-78b084683702?w=900&q=80"></div>
+        <div class="product-thumb" style="background-image:url('https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=200&q=80')" data-img="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=900&q=80"></div>
+      </div>
+    </div>
+
+    <div class="product-info">
+      <span class="product-num">No. 03 — Incense Collection</span>
+      <h1>Bakhoor Sultani</h1>
+      <p class="product-subtitle">Sultan's Incense</p>
+      <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(97 reviews)</span></div>
+      <p class="product-desc">Inspired by the sacred bakhoor rituals of the Gulf — Omani frankincense, precious resins, and warm spices that linger like a royal memory. Bakhoor Sultani captures the ancient tradition of burning bakhoor in the home, a ritual of welcome, warmth, and hospitality that has defined Arabian culture for millennia. This fragrance is smoke and spice, resin and warmth — a living memory of the sultan's court.</p>
+
+      <div class="product-notes-section">
+        <span class="label">Fragrance Notes</span>
+        <div class="product-notes">
+          <span>Top: Cardamom</span><span>Top: Pink Pepper</span>
+          <span>Heart: Omani Frankincense</span><span>Heart: Oud Smoke</span>
+          <span>Base: Labdanum</span><span>Base: Benzoin</span><span>Base: Dark Musk</span>
+        </div>
+      </div>
+
+      <div class="product-size-section">
+        <span class="label">Select Size</span>
+        <div class="size-options">
+          <button class="size-opt active" data-price="730">30ml — AED 730</button>
+          <button class="size-opt" data-price="1030">50ml — AED 1,030</button>
+          <button class="size-opt" data-price="1490">100ml — AED 1,490</button>
+        </div>
+      </div>
+
+      <div class="product-price-row">
+        <span class="product-price" id="productPrice">AED 730</span>
+        <div class="qty-control">
+          <button class="qty-btn" id="qtyMinus">−</button>
+          <span class="qty-val" id="qtyVal">1</span>
+          <button class="qty-btn" id="qtyPlus">+</button>
+        </div>
+      </div>
+
+      <div class="product-actions">
+        <button class="btn-gold" id="addToCartBtn">Add to Cart</button>
+        <button class="btn-outline" id="wishlistBtn">Add to Wishlist ♡</button>
+      </div>
+
+      <div class="product-meta">
+        <div class="product-meta-item"><strong>Concentration</strong><span>Eau de Parfum</span></div>
+        <div class="product-meta-item"><strong>Origin</strong><span>Crafted in the UAE</span></div>
+        <div class="product-meta-item"><strong>Longevity</strong><span>14–18 hours</span></div>
+        <div class="product-meta-item"><strong>Sillage</strong><span>Exceptional</span></div>
+        <div class="product-meta-item"><strong>Season</strong><span>Autumn / Winter</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-tabs-section">
+    <div class="tabs-nav">
+      <button class="tab-btn active" data-tab="story">The Story</button>
+      <button class="tab-btn" data-tab="ingredients">Ingredients</button>
+      <button class="tab-btn" data-tab="shipping">Shipping</button>
+      <button class="tab-btn" data-tab="reviews">Reviews</button>
+    </div>
+    <div class="tab-panel active" id="tab-story">
+      <p>Bakhoor Sultani was created as a tribute to the ancient Gulf tradition of bakhoor — the burning of fragrant wood chips soaked in precious oils, a ritual that fills homes with warmth, welcome, and the unmistakable scent of Arabian hospitality.</p>
+      <p>The frankincense at its heart is sourced exclusively from the Dhofar region of Oman, where the finest Boswellia sacra trees produce the most prized resin in the world. This sacred ingredient has been traded along the ancient incense routes for over 5,000 years.</p>
+      <p>Bakhoor Sultani is the most powerful and long-lasting fragrance in the AMIRE collection — a fragrance that announces your presence and remains long after you have left.</p>
+    </div>
+    <div class="tab-panel" id="tab-ingredients">
+      <h4>Key Ingredients</h4>
+      <ul>
+        <li>Omani Frankincense (Boswellia sacra) — Dhofar region</li>
+        <li>Oud Smoke Accord — proprietary blend</li>
+        <li>Labdanum Absolute — Spain</li>
+        <li>Benzoin Resinoid — Laos</li>
+        <li>Cardamom Essential Oil — Guatemala</li>
+        <li>Pink Pepper Essential Oil</li>
+        <li>Dark Musk — ethically sourced</li>
+      </ul>
+      <h4>Free From</h4>
+      <ul><li>Parabens</li><li>Synthetic colorants</li><li>Animal-derived musks</li></ul>
+    </div>
+    <div class="tab-panel" id="tab-shipping">
+      <h4>Delivery</h4>
+      <ul>
+        <li>UAE: 1–2 business days (Free on orders over AED 500)</li>
+        <li>GCC: 3–5 business days</li>
+        <li>International: 7–14 business days</li>
+      </ul>
+      <h4>Packaging</h4>
+      <p>Every AMIRE order is presented in our signature black and gold gift box, wrapped in tissue paper and sealed with our wax emblem.</p>
+      <h4>Returns</h4>
+      <p>We accept returns within 30 days of delivery for unopened, sealed products.</p>
+    </div>
+    <div class="tab-panel" id="tab-reviews">
+      <div class="review-item"><div class="review-header"><span class="review-name">Abdullah H. — Muscat</span><span class="review-stars">★★★★★</span></div><p class="review-text">"As an Omani, I am very particular about frankincense fragrances. Bakhoor Sultani is the most authentic I have ever smelled in a bottle. Extraordinary."</p></div>
+      <div class="review-item"><div class="review-header"><span class="review-name">Reem A. — Dubai</span><span class="review-stars">★★★★★</span></div><p class="review-text">"This fragrance takes me back to my grandmother's home. The warmth, the smoke, the spice — it is pure memory in a bottle. I will never be without it."</p></div>
+      <div class="review-item"><div class="review-header"><span class="review-name">Omar F. — Bahrain</span><span class="review-stars">★★★★★</span></div><p class="review-text">"The longevity is unreal. I sprayed it in the morning and could still smell it clearly the next day. The frankincense is absolutely pristine."</p></div>
+    </div>
+  </section>
+
+  <section class="related-section">
+    <div class="section-header"><span class="label">You May Also Love</span><h2>Complete the <em>Collection</em></h2></div>
+    <div class="related-grid">
+      <a href="product-1.html" class="related-card"><div class="related-img" style="background-image:url('https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600&q=80')"></div><div class="related-body"><h4>Oud Al Malak</h4><p>King of Oud</p><span class="related-price">From AED 695</span></div></a>
+      <a href="product-2.html" class="related-card"><div class="related-img" style="background-image:url('https://images.unsplash.com/photo-1563170351-be82bc888aa4?w=600&q=80')"></div><div class="related-body"><h4>Layla Al Oud</h4><p>Night of Oud</p><span class="related-price">From AED 805</span></div></a>
+      <a href="product-4.html" class="related-card"><div class="related-img" style="background-image:url('https://images.unsplash.com/photo-1541643600914-78b084683702?w=600&q=80')"></div><div class="related-body"><h4>Zahrat Al Sharq</h4><p>Flower of the East</p><span class="related-price">From AED 660</span></div></a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand"><div class="footer-logo">AMIRE</div><p>The Art of Arabian Perfumery.</p></div>
+        <div class="footer-col"><h5>Shop</h5><a href="shop.html">All Fragrances</a><a href="product-1.html">Oud Al Malak</a><a href="product-2.html">Layla Al Oud</a><a href="product-3.html">Bakhoor Sultani</a><a href="product-4.html">Zahrat Al Sharq</a></div>
+        <div class="footer-col"><h5>Company</h5><a href="about.html">Our Story</a><a href="contact.html">Contact</a></div>
+        <div class="footer-col"><h5>Help</h5><a href="#">Shipping</a><a href="#">Returns</a><a href="#">FAQ</a></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 AMIRE. All rights reserved. Prices in AED.</p><div class="footer-pay"><span>VISA</span><span>MC</span><span>AMEX</span><span>PayPal</span></div></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/cart.js"></script>
+  <script src="js/product.js"></script>
+  <script>initProduct('Bakhoor Sultani','shop-img-3');</script>
+</body>
+</html>
+
